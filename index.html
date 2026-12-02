@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPPSC & RO/ARO General Science Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar for question grid and long explanations */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <!-- Toast / Notification Banner (never using alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * Exact UPPSC & RO/ARO General Science Questions extracted from gs55.pdf (pages 638-710).
+     * Each question preserves exact question text, options, correct answer label & text, exam tag, and explanation.
+     */
+    const QUIZ_QUESTIONS = [
+      // ==================== 1. MEASUREMENT & DEVICES ====================
+      {
+        id: "md-1",
+        category: "Measurement & Devices",
+        qNo: "M&U-1",
+        exam: "U.P.P.S.C. (GIC) 2010",
+        question: "The unit of power is -",
+        options: [
+          { key: "a", text: "Hertz" },
+          { key: "b", text: "Volts" },
+          { key: "c", text: "Watt" },
+          { key: "d", text: "Neutron" }
+        ],
+        answer: "c",
+        explanation: "In physics, power or electric power is the rate at which work is done or energy is transferred. The SI unit of power is watt, which is equal to joule per second."
+      },
+      {
+        id: "md-2",
+        category: "Measurement & Devices",
+        qNo: "M&U-2",
+        exam: "U.P.P.C.S. (Pre) 1996",
+        question: "The unit of work is :",
+        options: [
+          { key: "a", text: "Joule" },
+          { key: "b", text: "Neutron" },
+          { key: "c", text: "Watt" },
+          { key: "d", text: "Dyne" }
+        ],
+        answer: "a",
+        explanation: "When displacement is produced in an object by applying force, the work done by the force is equal to the product of the force and the displacement in the direction of the force. Work is a scalar quantity. Its unit is newton-metre, which is called joule (Joule). Joule is also the unit of energy."
+      },
+      {
+        id: "md-3",
+        category: "Measurement & Devices",
+        qNo: "M&U-3",
+        exam: "U.P. Lower Sub. (Mains) 2013; U.P. U.D.A./L.D.A. (Pre) 2010",
+        question: "A light-year is the -",
+        options: [
+          { key: "a", text: "Year which had maximum sunlight" },
+          { key: "b", text: "Year in which workload was very light" },
+          { key: "c", text: "Distance travelled by light in one year" },
+          { key: "d", text: "Mean distance between Sun and Earth" }
+        ],
+        answer: "c",
+        explanation: "The distance travelled by light in one year is called one light year. 1 light year = 9.46 × 10^15 metre."
+      },
+      {
+        id: "md-4",
+        category: "Measurement & Devices",
+        qNo: "M&U-5",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "The distance at which the average radius of Earth's orbit subtends an angle of 1 arc second, is known as:",
+        options: [
+          { key: "a", text: "1 Fermi" },
+          { key: "b", text: "1 astronomical unit" },
+          { key: "c", text: "1 Parsec" },
+          { key: "d", text: "1 light year" }
+        ],
+        answer: "c",
+        explanation: "The word parsec is derived from \"parallax of one arc-second.\" It is the distance at which the average radius of the Earth's solar orbit (1 AU) subtends an angle of 1 arc-second (1\"). 1 parsec is approximately equal to 3.26 light years or about 206265 astronomical units (AU)."
+      },
+      {
+        id: "md-5",
+        category: "Measurement & Devices",
+        qNo: "M&U-9",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "Ramesh's height is 5 feet. What will be Ramesh's height in nanometers?",
+        options: [
+          { key: "a", text: "152.5 × 10^7 nanometers" },
+          { key: "b", text: "152.5 × 10^8 nanometers" },
+          { key: "c", text: "152.5 × 10^9 nanometers" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "d",
+        explanation: "Ramesh's height = 5 feet = 5 × 12 × 2.54 cm = 152.4 cm. Since 1 nanometer = 10^-9 meter = 10^-7 cm, 1 cm = 10^7 nanometers. Thus 5 feet = 152.4 × 10^7 nanometers."
+      },
+      {
+        id: "md-6",
+        category: "Measurement & Devices",
+        qNo: "M&U-22",
+        exam: "U.P. P.C.S. (Pre) 2022",
+        question: "Which of the following pairs is NOT correctly matched? (Quantity — S.I. Unit)",
+        options: [
+          { key: "a", text: "Power of lens — Diopter" },
+          { key: "b", text: "Pressure — Pascal" },
+          { key: "c", text: "Activity of radioactive substance — Curie" },
+          { key: "d", text: "Heat — Joule" }
+        ],
+        answer: "c",
+        explanation: "In the SI system, the unit of activity of a radioactive substance is becquerel (Bq). Curie is its old and non-SI unit."
+      },
+      {
+        id: "md-7",
+        category: "Measurement & Devices",
+        qNo: "M&U-26",
+        exam: "U.P. R.O./A.R.O. (Mains) 2021",
+        question: "Which one among the following is measured by Dobson unit?",
+        options: [
+          { key: "a", text: "Ozone concentration" },
+          { key: "b", text: "Thermal conductivity" },
+          { key: "c", text: "Soil moisture" },
+          { key: "d", text: "Radiation" }
+        ],
+        answer: "a",
+        explanation: "The Dobson unit is used to measure the concentration of the ozone layer."
+      },
+      {
+        id: "md-8",
+        category: "Measurement & Devices",
+        qNo: "MDS-1",
+        exam: "U.P. R.O./A.R.O. (Pre) (Re. Exam) 2016",
+        question: "Which one of the following instruments is used for locating submerged objects in an ocean ?",
+        options: [
+          { key: "a", text: "Audiometer" },
+          { key: "b", text: "Galvanometer" },
+          { key: "c", text: "Sextant" },
+          { key: "d", text: "SONAR" }
+        ],
+        answer: "d",
+        explanation: "SONAR (Sound Navigation And Ranging) sends high-frequency ultrasonic waves into the depths of the ocean and uses returning echoes to locate submerged objects."
+      },
+      {
+        id: "md-9",
+        category: "Measurement & Devices",
+        qNo: "MDS-5",
+        exam: "U.P.P.C.S. (Pre) (Re. Exam) 2015",
+        question: "'Pyrheliometer' is used for measuring :",
+        options: [
+          { key: "a", text: "Sun spots" },
+          { key: "b", text: "Solar radiation" },
+          { key: "c", text: "Air temperature" },
+          { key: "d", text: "Temperature of plants" }
+        ],
+        answer: "b",
+        explanation: "Mainly two types of instruments are used to measure solar radiation: (i) Pyranometer, (ii) Pyrheliometer."
+      },
+      {
+        id: "md-10",
+        category: "Measurement & Devices",
+        qNo: "MDS-11",
+        exam: "U.P. R.O./A.R.O. (Mains) 2021",
+        question: "'Ringelmann Scale' is used to measure the density of the following:",
+        options: [
+          { key: "a", text: "fog" },
+          { key: "b", text: "noise" },
+          { key: "c", text: "polluted water" },
+          { key: "d", text: "smoke" }
+        ],
+        answer: "d",
+        explanation: "The Ringelmann Scale is used to measure the density of smoke."
+      },
+      {
+        id: "md-11",
+        category: "Measurement & Devices",
+        qNo: "MDS-14",
+        exam: "U.P. R.O./A.R.O. (Pre) 2016",
+        question: "Which of the following is correctly matched?",
+        options: [
+          { key: "a", text: "Thermoresistor — Electronic Thermometer" },
+          { key: "b", text: "Capacitor — Thermometer" },
+          { key: "c", text: "Bipolar Junction Transistor — Rectifier" },
+          { key: "d", text: "Junction Diode — Amplifier" }
+        ],
+        answer: "a",
+        explanation: "A thermoresistor is a device that works like an electronic thermometer, changing its resistance with changes in temperature."
+      },
+
+      // ==================== 2. MECHANICS & GRAVITY ====================
+      {
+        id: "mg-1",
+        category: "Mechanics & Gravity",
+        qNo: "MCH-1",
+        exam: "U.P.R.O./A.R.O. (Mains) 2014",
+        question: "Which of the following is a vector quantity?",
+        options: [
+          { key: "a", text: "Time" },
+          { key: "b", text: "Speed" },
+          { key: "c", text: "Displacement" },
+          { key: "d", text: "Distance" }
+        ],
+        answer: "c",
+        explanation: "Vector quantities require both direction and magnitude (e.g., force, velocity, displacement, acceleration, momentum, impulse), whereas time, distance, speed, and volume are scalar quantities."
+      },
+      {
+        id: "mg-2",
+        category: "Mechanics & Gravity",
+        qNo: "MCH-4",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "A bus covers the first half of a certain distance with speed v1 and the second half with a speed v2. The average speed during the whole journey is :",
+        options: [
+          { key: "a", text: "(v1 · v2) / (v1 + v2)" },
+          { key: "b", text: "(2 · v1 · v2) / (v1 + v2)" },
+          { key: "c", text: "(v1 + v2) / 2" },
+          { key: "d", text: "√(v1 · v2)" }
+        ],
+        answer: "b",
+        explanation: "Total distance = d. Time t1 = (d/2)/v1, t2 = (d/2)/v2. Average speed = d / [d(v1+v2)/(2v1v2)] = 2v1v2 / (v1+v2)."
+      },
+      {
+        id: "mg-3",
+        category: "Mechanics & Gravity",
+        qNo: "MCH-5",
+        exam: "U.P.P.C.S. (Mains) 2004",
+        question: "The working principle of a washing machine is :",
+        options: [
+          { key: "a", text: "Centrifugation" },
+          { key: "b", text: "Dialysis" },
+          { key: "c", text: "Reverse osmosis" },
+          { key: "d", text: "Diffusion" }
+        ],
+        answer: "a",
+        explanation: "A washing machine and a machine used to extract butter from milk work on the principle of centrifugal force / centrifugation."
+      },
+      {
+        id: "mg-4",
+        category: "Mechanics & Gravity",
+        qNo: "MCH-11",
+        exam: "U.P.P.C.S. (Pre) 2023",
+        question: "Non-conventional energy sources are those energy sources, that are -",
+        options: [
+          { key: "a", text: "Produced from heat" },
+          { key: "b", text: "Produced from electricity" },
+          { key: "c", text: "Non-renewable electricity" },
+          { key: "d", text: "Renewable" }
+        ],
+        answer: "d",
+        explanation: "Non-conventional sources of energy include wind energy, sunlight, etc., which are renewable."
+      },
+      {
+        id: "mg-5",
+        category: "Mechanics & Gravity",
+        qNo: "MCH-13",
+        exam: "U.P. R.O./A.R.O. (Pre) 2017",
+        question: "The ratio of kinetic energies of two bodies of same mass is 4:9 the ratio of their velocities will be",
+        options: [
+          { key: "a", text: "4:9" },
+          { key: "b", text: "2:3" },
+          { key: "c", text: "16:81" },
+          { key: "d", text: "√2 : √3" }
+        ],
+        answer: "b",
+        explanation: "Since K = 1/2 mv^2 and mass m is same for both, K1:K2 = v1^2:v2^2 = 4:9, so v1:v2 = 2:3."
+      },
+      {
+        id: "mg-6",
+        category: "Mechanics & Gravity",
+        qNo: "MUG-2",
+        exam: "U.P.P.C.S. (Pre) 1992; U.P. Lower Sub. (Pre) 2015",
+        question: "Two balls A and B are of 10 kg. and 1 kg. respectively. They are dropped simultaneously from a height of 20 m. Which of the following is correct?",
+        options: [
+          { key: "a", text: "A will reach the ground first" },
+          { key: "b", text: "B will reach the ground first" },
+          { key: "c", text: "Both A and B will reach the ground at the same time" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "c",
+        explanation: "Neglecting air resistance, acceleration due to gravity is independent of mass, so both balls dropped from the same height reach the ground at the same time."
+      },
+      {
+        id: "mg-7",
+        category: "Mechanics & Gravity",
+        qNo: "MUG-4",
+        exam: "U.P. P.C.S. (Mains) 2017",
+        question: "A body-weight is highest in which among the following?",
+        options: [
+          { key: "a", text: "Air" },
+          { key: "b", text: "Water" },
+          { key: "c", text: "Hydrogen" },
+          { key: "d", text: "Nitrogen" }
+        ],
+        answer: "c",
+        explanation: "Hydrogen is the lightest medium among the given choices, exerting minimum buoyant upthrust, so apparent body-weight is highest in hydrogen."
+      },
+      {
+        id: "mg-8",
+        category: "Mechanics & Gravity",
+        qNo: "MUG-14",
+        exam: "U.P.P.C.S. (Mains) 2012",
+        question: "There is no atmosphere on the Moon because",
+        options: [
+          { key: "a", text: "It is near to the Earth." },
+          { key: "b", text: "It receives light from the Sun." },
+          { key: "c", text: "It revolves around the Earth." },
+          { key: "d", text: "The escape velocity of gas molecules on it is less than the root mean square velocity here." }
+        ],
+        answer: "d",
+        explanation: "The escape velocity on the Moon (~2.4 km/s) is lower than the thermal/root mean square speeds of gas molecules, allowing gas molecules to escape."
+      },
+
+      // ==================== 3. PROPERTIES OF MATTER & HEAT ====================
+      {
+        id: "ph-1",
+        category: "Properties of Matter & Heat",
+        qNo: "PPM-1",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "With reference to the mechanical properties of solids, which of the following statement/s is/are correct?\n(1) The Young's Modulus of rubber is greater than that of steel.\n(2) The stretching of a coil is determined by its Shear Modulus.",
+        options: [
+          { key: "a", text: "Only (2)" },
+          { key: "b", text: "Neither (1) nor (2)" },
+          { key: "c", text: "Both (1) and (2)" },
+          { key: "d", text: "Only (1)" }
+        ],
+        answer: "a",
+        explanation: "Young's modulus of steel is greater than that of rubber (so 1 is false). Stretching/extension of a coil spring is determined by its shear modulus (so 2 is true)."
+      },
+      {
+        id: "ph-2",
+        category: "Properties of Matter & Heat",
+        qNo: "PPM-5",
+        exam: "U.P.P.C.S. (Pre) 2019",
+        question: "What happens when some charge is placed on a soap bubble?",
+        options: [
+          { key: "a", text: "Its radius increases" },
+          { key: "b", text: "Its radius decreases" },
+          { key: "c", text: "The bubble collapses" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "a",
+        explanation: "When a soap bubble is charged, like charges repel each other and create outward electrostatic pressure, causing the bubble to expand and its radius to increase."
+      },
+      {
+        id: "ph-3",
+        category: "Properties of Matter & Heat",
+        qNo: "PPM-11",
+        exam: "U.P.P.C.S. (Mains) 2008",
+        question: "At which temperature is the density of water maximum?",
+        options: [
+          { key: "a", text: "4°C" },
+          { key: "b", text: "0°C" },
+          { key: "c", text: "-4°C" },
+          { key: "d", text: "-8°C" }
+        ],
+        answer: "a",
+        explanation: "Between 0°C and 4°C, water contracts on heating; thus at 4°C (or 277 K), the volume of water is minimum and its density is maximum."
+      },
+      {
+        id: "ph-4",
+        category: "Properties of Matter & Heat",
+        qNo: "PPM-17",
+        exam: "U.P.R.O./A.R.O (Mains) 2014",
+        question: "200 gm of water is filled in a weightless balloon. Its weight in water will be",
+        options: [
+          { key: "a", text: "Zero" },
+          { key: "b", text: "100 gm" },
+          { key: "c", text: "200 gm" },
+          { key: "d", text: "400 gm" }
+        ],
+        answer: "a",
+        explanation: "The weightless balloon filled with 200 gm of water displaces an equal weight of water (200 gm buoyant force), so its net weight in water is zero."
+      },
+      {
+        id: "ph-5",
+        category: "Properties of Matter & Heat",
+        qNo: "HT-2",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "Which of the following is a correct relationship between Fahrenheit (°F) and Celsius (°C) degrees?",
+        options: [
+          { key: "a", text: "°C = (9/5)°F + 32" },
+          { key: "b", text: "°C = °F - 273.15" },
+          { key: "c", text: "°F = (9/5)°C + 32" },
+          { key: "d", text: "°F = °C - 273.15" }
+        ],
+        answer: "c",
+        explanation: "The standard relation between Celsius and Fahrenheit temperature scales is °F = (9/5)°C + 32."
+      },
+      {
+        id: "ph-6",
+        category: "Properties of Matter & Heat",
+        qNo: "HT-18",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "Assertion (A): Relative humidity decreases with increasing air temperature.\nReason (R): Absolute humidity increases with increasing evaporation.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true, but (R) is not the correct explanation of (A)." },
+          { key: "b", text: "(A) is false, but (R) is true." },
+          { key: "c", text: "Both (A) and (R) are true and (R) is the correct explanation of (A)." },
+          { key: "d", text: "(A) is true, but (R) is false." }
+        ],
+        answer: "a",
+        explanation: "Both (A) and (R) are true—increasing temperature raises air's moisture-holding capacity (lowering relative humidity for given moisture) and increases evaporation (raising absolute humidity), though (R) is not the explanation of (A)."
+      },
+      {
+        id: "ph-7",
+        category: "Properties of Matter & Heat",
+        qNo: "HT-26",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Assertion (A): Evaporation of sweat from human skin dissipates body heat.\nReason (R): High humidity on a hot day increases discomfort.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true, but (R) is not the correct explanation of (A)." },
+          { key: "b", text: "(A) is false, but (R) is true." },
+          { key: "c", text: "Both (A) and (R) are true, and (R) is the correct explanation of (A)." },
+          { key: "d", text: "(A) is true, but (R) is false." }
+        ],
+        answer: "a",
+        explanation: "Both statements are true: evaporation absorbs latent heat from skin to cool the body, while high humidity slows sweat evaporation and increases discomfort; (R) does not explain why evaporation dissipates heat."
+      },
+      {
+        id: "ph-8",
+        category: "Properties of Matter & Heat",
+        qNo: "HT-32",
+        exam: "U.P.R.O/A.R.O. (Pre) 2023",
+        question: "Assertion (A): The boiling point of water decreases as the altitude increases.\nReason (R): The atmospheric pressure increases with altitude.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true, and (R) is the correct explanation of (A)." },
+          { key: "b", text: "(A) is true, but (R) is false." },
+          { key: "c", text: "Both (A) and (R) are true, but (R) is not the correct explanation of (A)." },
+          { key: "d", text: "(A) is false, but (R) is true." }
+        ],
+        answer: "b",
+        explanation: "Assertion (A) is true because boiling point lowers at higher altitudes, but Reason (R) is false because atmospheric pressure decreases (not increases) with altitude."
+      },
+      {
+        id: "ph-9",
+        category: "Properties of Matter & Heat",
+        qNo: "HT-37",
+        exam: "U.P. P.C.S. (Pre) 2021",
+        question: "Which one of the following reflects back more sunlight as compared to other three?",
+        options: [
+          { key: "a", text: "Sand Desert" },
+          { key: "b", text: "Paddy crop land" },
+          { key: "c", text: "Land covered with fresh snow" },
+          { key: "d", text: "Prairie land" }
+        ],
+        answer: "c",
+        explanation: "Land covered with fresh snow reflects about 80-85 percent of sunlight, higher than sandy desert (30-40%), prairie land (20-25%), and paddy fields (10-20%)."
+      },
+      {
+        id: "ph-10",
+        category: "Properties of Matter & Heat",
+        qNo: "HT-38",
+        exam: "U.P. P.C.S. (Pre) 2021",
+        question: "Fruits stored in a cold chamber exhibit longer storage life, because :",
+        options: [
+          { key: "a", text: "Exposure to sunlight is prevented" },
+          { key: "b", text: "Concentration of CO2 in environment is increased" },
+          { key: "c", text: "Rate of respiration is decreased" },
+          { key: "d", text: "There is an increase in humidity" }
+        ],
+        answer: "c",
+        explanation: "Low temperature in a cold chamber reduces the rate of respiration in harvested fruits, slowing ripening and spoilage."
+      },
+
+      // ==================== 4. OPTICS ====================
+      {
+        id: "op-1",
+        category: "Optics",
+        qNo: "OPT-4",
+        exam: "U.P. R.O./A.R.O. (Pre) 2021",
+        question: "Which of the following statement is not correct?",
+        options: [
+          { key: "a", text: "Human ear becomes most sensitive at 1000 Hz." },
+          { key: "b", text: "Human eye becomes most sensitive for red colour." },
+          { key: "c", text: "Persistence of hearing is 1/10 second." },
+          { key: "d", text: "Persistence of vision is 1/16 second." }
+        ],
+        answer: "b",
+        explanation: "The human eye is most sensitive to yellowish-green light (~5500 Å), not red colour. Statements (a), (c), and (d) are correct."
+      },
+      {
+        id: "op-2",
+        category: "Optics",
+        qNo: "OPT-10",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "Which of the following is not a luminous object?",
+        options: [
+          { key: "a", text: "Candle flame" },
+          { key: "b", text: "Moon" },
+          { key: "c", text: "Electric lamp" },
+          { key: "d", text: "Sun" }
+        ],
+        answer: "b",
+        explanation: "The Moon does not produce its own light; it reflects sunlight and is therefore a non-luminous object."
+      },
+      {
+        id: "op-3",
+        category: "Optics",
+        qNo: "OPT-12",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "The reason for a swimming pool to appear less deep than the actual depth is :",
+        options: [
+          { key: "a", text: "Reflection" },
+          { key: "b", text: "Light scattering" },
+          { key: "c", text: "Refraction" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "c",
+        explanation: "Due to refraction of light as rays travel from water to air, a swimming pool appears less deep than its actual depth."
+      },
+      {
+        id: "op-4",
+        category: "Optics",
+        qNo: "OPT-13",
+        exam: "U.P.P.C.S. (Spl.) (Pre) 2008; U.P. U.D.A./L.D.A. (Pre) 2010",
+        question: "Optical fibre works on the principle of :",
+        options: [
+          { key: "a", text: "Total internal reflection" },
+          { key: "b", text: "Refraction" },
+          { key: "c", text: "Scattering" },
+          { key: "d", text: "Interference" }
+        ],
+        answer: "a",
+        explanation: "Optical fibres transmit light signals along thin glass (silica) or plastic cores using total internal reflection."
+      },
+      {
+        id: "op-5",
+        category: "Optics",
+        qNo: "OPT-23",
+        exam: "U.P.P.C.S. (Pre) 2021",
+        question: "Diffusion of light in the atmosphere takes place due to :",
+        options: [
+          { key: "a", text: "Carbon dioxide" },
+          { key: "b", text: "Dust particles" },
+          { key: "c", text: "Helium" },
+          { key: "d", text: "Water vapours" }
+        ],
+        answer: "b",
+        explanation: "When sunlight passes through the atmosphere, it is scattered/diffused by air molecules and fine dust particles."
+      },
+      {
+        id: "op-6",
+        category: "Optics",
+        qNo: "OPT-25",
+        exam: "U.P. R.O./A.R.O. (Pre) (Re. Exam) 2016",
+        question: "Which one of the following colours of white light is least deviated by the glass prism?",
+        options: [
+          { key: "a", text: "Green colour" },
+          { key: "b", text: "Red colour" },
+          { key: "c", text: "Violet colour" },
+          { key: "d", text: "Orange colour" }
+        ],
+        answer: "b",
+        explanation: "Red light has the longest wavelength and highest speed in glass among visible colours, so it deviates the least through a prism."
+      },
+      {
+        id: "op-7",
+        category: "Optics",
+        qNo: "OPT-46",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "The type of mirror used in the headlight of a car is:",
+        options: [
+          { key: "a", text: "Plane convex mirror" },
+          { key: "b", text: "Concave mirror" },
+          { key: "c", text: "Plane mirror" },
+          { key: "d", text: "Convex mirror" }
+        ],
+        answer: "b",
+        explanation: "A concave mirror is used in car headlights with the bulb placed near its focus to form a strong parallel beam of light."
+      },
+      {
+        id: "op-8",
+        category: "Optics",
+        qNo: "OPT-50",
+        exam: "U.P.P.S.C. (GIC) 2017",
+        question: "Two glass lenses of same focal length, one being convex and the other concave, are kept in contact, the combination will act as :",
+        options: [
+          { key: "a", text: "convergent lens" },
+          { key: "b", text: "divergent lens" },
+          { key: "c", text: "plane glass sheet" },
+          { key: "d", text: "mirror" }
+        ],
+        answer: "c",
+        explanation: "Since 1/F = 1/f1 + 1/f2 = 1/f + (-1/f) = 0, the focal length is infinite and the combination behaves like a plane glass sheet."
+      },
+
+      // ==================== 5. WAVES & SOUND ====================
+      {
+        id: "ws-1",
+        category: "Waves & Sound",
+        qNo: "WM-1",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "Consider the following and arrange these in increasing order of frequency:\nI. X-rays\nII. Visible rays\nIII. Infrared rays\nIV. Radio waves",
+        options: [
+          { key: "a", text: "III, II, I, IV" },
+          { key: "b", text: "I, II, III, IV" },
+          { key: "c", text: "II, III, IV, I" },
+          { key: "d", text: "IV, III, II, I" }
+        ],
+        answer: "d",
+        explanation: "Increasing order of frequency is: Radio waves (IV) < Infrared rays (III) < Visible rays (II) < X-rays (I)."
+      },
+      {
+        id: "ws-2",
+        category: "Waves & Sound",
+        qNo: "WM-2",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Arrange the following electromagnetic radiations in decreasing order of their frequencies:\n1. Gamma rays\n2. Ultraviolet rays\n3. Radio waves\n4. X-rays",
+        options: [
+          { key: "a", text: "1, 4, 3, 2" },
+          { key: "b", text: "4, 1, 2, 3" },
+          { key: "c", text: "1, 4, 2, 3" },
+          { key: "d", text: "4, 1, 3, 2" }
+        ],
+        answer: "c",
+        explanation: "Decreasing order of frequency is: Gamma rays (1) > X-rays (4) > Ultraviolet rays (2) > Radio waves (3)."
+      },
+      {
+        id: "ws-3",
+        category: "Waves & Sound",
+        qNo: "WM-4",
+        exam: "U.P. P.C.S. (Pre) 2022",
+        question: "The Earth's atmosphere is mainly heated by which one of the following?",
+        options: [
+          { key: "a", text: "Scattered solar radiation" },
+          { key: "b", text: "Shortwave solar radiation" },
+          { key: "c", text: "Longwave terrestrial radiation" },
+          { key: "d", text: "Reflected solar radiation" }
+        ],
+        answer: "c",
+        explanation: "The Earth's atmosphere is mainly heated by long-wave terrestrial radiation emitted by the Earth's surface."
+      },
+      {
+        id: "ws-4",
+        category: "Waves & Sound",
+        qNo: "SND-1",
+        exam: "U.P. P.C.S. (Pre) 2018; U.P. Lower (Spl) (Pre) 2008",
+        question: "The sound will have the highest velocity in:",
+        options: [
+          { key: "a", text: "Vacuum" },
+          { key: "b", text: "Air" },
+          { key: "c", text: "Water" },
+          { key: "d", text: "Steel" }
+        ],
+        answer: "d",
+        explanation: "Sound travels fastest in solids due to higher elasticity/stiffness and density properties; among the choices, speed is highest in steel."
+      },
+      {
+        id: "ws-5",
+        category: "Waves & Sound",
+        qNo: "SND-5",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Given below are two statements, one is labelled as Assertion (A) and the other as Reason (R).\nAssertion (A): Voices of men and women are different.\nReason (R): Length and thickness of vocal cord is different in men and women.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true, but (R) is not the correct explanation of (A)." },
+          { key: "b", text: "(A) is false, but (R) is true." },
+          { key: "c", text: "(A) is true, but (R) is false." },
+          { key: "d", text: "Both (A) and (R) are true and (R) is the correct explanation of (A)." }
+        ],
+        answer: "d",
+        explanation: "Both (A) and (R) are true, and differences in vocal cord length and thickness (along with vocal tract resonance) explain the difference in male and female voices."
+      },
+      {
+        id: "ws-6",
+        category: "Waves & Sound",
+        qNo: "SND-14",
+        exam: "U.P. P.C.S. (Pre) 2022",
+        question: "In the context of permissible noise levels match List-I (Area) with List-II (Permissible Noise Level): A. Residential area, B. Silent zone, C. Industrial area, D. Commercial area — 1. 50 dB, 2. 55 dB, 3. 65 dB, 4. 70 dB.",
+        options: [
+          { key: "a", text: "A-3, B-4, C-2, D-1" },
+          { key: "b", text: "A-1, B-2, C-3, D-4" },
+          { key: "c", text: "A-2, B-1, C-3, D-4" },
+          { key: "d", text: "A-2, B-1, C-4, D-3" }
+        ],
+        answer: "d",
+        explanation: "As per the given code matching in the PDF, A-2, B-1, C-4, D-3 is selected."
+      },
+      {
+        id: "ws-7",
+        category: "Waves & Sound",
+        qNo: "SND-16",
+        exam: "U.P. R.O./A.R.O. (Pre) 2021",
+        question: "In a Sitar, which type of sound vibrations are produced?",
+        options: [
+          { key: "a", text: "Progressive and Longitudinal" },
+          { key: "b", text: "Progressive and Transverse" },
+          { key: "c", text: "Stationary and Longitudinal" },
+          { key: "d", text: "Stationary and Transverse" }
+        ],
+        answer: "d",
+        explanation: "Vibrating strings of a sitar, guitar, or sonometer form transverse stationary (standing) waves."
+      },
+
+      // ==================== 6. ELECTRICITY & CONDUCTIVITY ====================
+      {
+        id: "ec-1",
+        category: "Electricity & Conductivity",
+        qNo: "ELC-4",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "15 bulbs each of 200 watt capacity in a Silkyara tunnel are illuminated continuously for 24 hours. The consumption of electricity will be :",
+        options: [
+          { key: "a", text: "71 units" },
+          { key: "b", text: "72 units" },
+          { key: "c", text: "73 units" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "b",
+        explanation: "Total energy = 15 × 200 W × 24 h = 72,000 Wh = 72 kWh = 72 units."
+      },
+      {
+        id: "ec-2",
+        category: "Electricity & Conductivity",
+        qNo: "ELC-6",
+        exam: "U.P. R.O./A.R.O. (Pre) 2021",
+        question: "How two identical bulbs should be connected to get maximum light?\n1. Both are connected in series.\n2. Both are connected in parallel.",
+        options: [
+          { key: "a", text: "In case 1 more" },
+          { key: "b", text: "In case 2 more" },
+          { key: "c", text: "Same in both 1 and 2" },
+          { key: "d", text: "Nothing can be said" }
+        ],
+        answer: "b",
+        explanation: "Connected in parallel across voltage V, power is P_parallel = 2V^2/R whereas in series P_series = V^2/(2R); thus parallel gives more light."
+      },
+      {
+        id: "ec-3",
+        category: "Electricity & Conductivity",
+        qNo: "ELC-7",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "A voltage of 15 volt is applied across a colour coded carbon resistor with first, second and third rings of brown, green and black colours. What is the current flowing through the resistor?",
+        options: [
+          { key: "a", text: "3 ampere" },
+          { key: "b", text: "2 ampere" },
+          { key: "c", text: "1 ampere" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "c",
+        explanation: "Brown = 1, Green = 5, Black multiplier = 10^0 = 1 → R = 15 Ω. By Ohm's law, I = V / R = 15 / 15 = 1 ampere."
+      },
+      {
+        id: "ec-4",
+        category: "Electricity & Conductivity",
+        qNo: "ELC-9",
+        exam: "U.P. R.O./A.R.O. (Pre) 2017; U.P.P.C.S. (Mains) 2012",
+        question: "The device which works on the principle of electromagnetic induction is",
+        options: [
+          { key: "a", text: "Ammeter" },
+          { key: "b", text: "Voltmeter" },
+          { key: "c", text: "Dynamo" },
+          { key: "d", text: "Electric motor" }
+        ],
+        answer: "c",
+        explanation: "Dynamo converts mechanical energy into electrical energy via electromagnetic induction (note: in the PDF key, both dynamo and electric motor are noted, with (c) Dynamo highlighted)."
+      },
+      {
+        id: "ec-5",
+        category: "Electricity & Conductivity",
+        qNo: "ELC-17",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Two statements are given below. One is called Assertion (A) and the other Reason (R).\nAssertion (A): Generally, an alloy of lead and tin is used as the material of fuse wire.\nReason (R): The melting point of the alloy of lead and tin is higher than the melting point of copper and aluminium.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true, but (R) is not the correct explanation of (A)." },
+          { key: "b", text: "(A) is false, but (R) is true." },
+          { key: "c", text: "(A) is true, but (R) is false." },
+          { key: "d", text: "Both (A) and (R) are true, and (R) is the correct explanation of (A)." }
+        ],
+        answer: "c",
+        explanation: "Assertion (A) is true, but Reason (R) is false because lead-tin alloy has a low melting point (~183°C), lower than copper (~1085°C) and aluminium (~660.3°C)."
+      },
+      {
+        id: "ec-6",
+        category: "Electricity & Conductivity",
+        qNo: "ELC-29",
+        exam: "U.P. P.C.S. (Pre) 2016",
+        question: "Photovoltaic cells are :",
+        options: [
+          { key: "a", text: "Solar cells" },
+          { key: "b", text: "Thermal cells" },
+          { key: "c", text: "Sulphur cells" },
+          { key: "d", text: "Molar cells" }
+        ],
+        answer: "a",
+        explanation: "A photovoltaic cell (solar cell) converts solar light energy directly into electrical energy using the photovoltaic effect."
+      },
+      {
+        id: "ec-7",
+        category: "Electricity & Conductivity",
+        qNo: "CND-2",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "Statement (A) and Reason (R) are given below. Study them and choose the correct answer from the codes given below-\nStatement (A): Lightning conductors protect buildings from being destroyed.\nReason (R): They send the charge to the earth.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true, and (R) is the correct explanation of (A)." },
+          { key: "b", text: "Both (A) and (R) are true, but (R) is not the correct explanation of (A)." },
+          { key: "c", text: "(A) is true, but (R) is false." },
+          { key: "d", text: "(A) is false, but (R) is true." }
+        ],
+        answer: "a",
+        explanation: "A lightning conductor provides a low-resistance conducting path to safely discharge lightning charges into the earth."
+      },
+      {
+        id: "ec-8",
+        category: "Electricity & Conductivity",
+        qNo: "CND-4",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "Given below are two statements, in which one is labelled as Assertion (A) and the other as Reason (R).\nAssertion (A): A person travelling in a car with closed glass windows and doors is safe from the lightening strike.\nReason (R): Actually a closed car behaves like a hollow conductor, so charges cannot enter inside the car.",
+        options: [
+          { key: "a", text: "(A) is true but (R) is false." },
+          { key: "b", text: "Both (A) and (R) are true and (R) is correct explanation of (A)." },
+          { key: "c", text: "(A) is false but (R) is true." },
+          { key: "d", text: "Both (A) and (R) are true but (R) is not correct explanation of (A)." }
+        ],
+        answer: "b",
+        explanation: "A closed metallic car acts like a hollow conductor/enclosure where electrostatic charges stay on the outer metallic surface, keeping occupants safe."
+      },
+      {
+        id: "ec-9",
+        category: "Electricity & Conductivity",
+        qNo: "CND-9",
+        exam: "U.P. R.O./A.R.O. (Pre) 2016",
+        question: "Which one of the following is an important component of a transistor?",
+        options: [
+          { key: "a", text: "Arsenic" },
+          { key: "b", text: "Germanium" },
+          { key: "c", text: "Osmium" },
+          { key: "d", text: "Radium" }
+        ],
+        answer: "b",
+        explanation: "Germanium and silicon are the principal semiconductor materials used in transistors."
+      },
+
+      // ==================== 7. NUCLEAR PHYSICS & SPACE ====================
+      {
+        id: "ns-1",
+        category: "Nuclear Physics & Space",
+        qNo: "NPH-10",
+        exam: "U.P. R.O./A.R.O. (Pre) 2016",
+        question: "Consider the following statements about nuclear fusion reactors:\ni. They work on the principle of fission of heavy nuclei.\nii. They usually have Tokamak design.\niii. They operate at very high temperature.",
+        options: [
+          { key: "a", text: "Only i and iii are correct" },
+          { key: "b", text: "Only i and ii are correct" },
+          { key: "c", text: "Only ii and iii are correct" },
+          { key: "d", text: "All three i, ii and iii are correct" }
+        ],
+        answer: "c",
+        explanation: "Nuclear fusion combines light nuclei at very high temperatures (thermonuclear), and fusion reactors commonly use a Tokamak design."
+      },
+      {
+        id: "ns-2",
+        category: "Nuclear Physics & Space",
+        qNo: "NPH-15",
+        exam: "U.P. R.O./A.R.O. (Mains) 2016; U.P. P.C.S. (Pre) 2021",
+        question: "With reference to the radioactivity, which of the following statements is/are correct?\n1. Radioactivity is a nuclear property.\n2. Hydrogen bomb is prepared on the principle of nuclear fission.",
+        options: [
+          { key: "a", text: "Only 1" },
+          { key: "b", text: "Only 2" },
+          { key: "c", text: "Both 1 and 2" },
+          { key: "d", text: "Neither 1 nor 2" }
+        ],
+        answer: "a",
+        explanation: "Radioactivity is a nuclear property (statement 1 is true), whereas a hydrogen bomb works on nuclear fusion, not fission (statement 2 is false)."
+      },
+      {
+        id: "ns-3",
+        category: "Nuclear Physics & Space",
+        qNo: "NPH-23",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Match List-I (Atomic Power Plant) with List-II (State): A. Kudankulam, B. Kakrapar, C. Kaiga, D. Rawatbhata — 1. Karnataka, 2. Tamil Nadu, 3. Rajasthan, 4. Gujarat.",
+        options: [
+          { key: "a", text: "A-4, B-2, C-1, D-3" },
+          { key: "b", text: "A-2, B-4, C-3, D-1" },
+          { key: "c", text: "A-2, B-4, C-1, D-3" },
+          { key: "d", text: "A-4, B-2, C-3, D-1" }
+        ],
+        answer: "c",
+        explanation: "Kudankulam is in Tamil Nadu (2), Kakrapar is in Gujarat (4), Kaiga is in Karnataka (1), and Rawatbhata is in Rajasthan (3)."
+      },
+      {
+        id: "ns-4",
+        category: "Nuclear Physics & Space",
+        qNo: "NPH-40",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "With reference to the International Conference on Nuclear Security (ICONS-2024), which of the following statements is/are correct?\n1. This conference was held on 25th May, 2024.\n2. India has recently reconstituted an inter-ministerial Counter Nuclear Smuggling Team (CNST) to strengthen the nuclear security.",
+        options: [
+          { key: "a", text: "Only 2" },
+          { key: "b", text: "Neither 1 nor 2" },
+          { key: "c", text: "Only 1" },
+          { key: "d", text: "Both 1 and 2" }
+        ],
+        answer: "a",
+        explanation: "ICONS-2024 was held in Vienna from 20 to 24 May 2024 (so 1 is incorrect), while India reconstituted the Counter Nuclear Smuggling Team (CNST) (so 2 is correct)."
+      },
+      {
+        id: "ns-5",
+        category: "Nuclear Physics & Space",
+        qNo: "SPC-5",
+        exam: "U.P. R.O./A.R.O. (Pre) 2021",
+        question: "'DAVINCI+' and 'VERITAS' two new mission announced by NASA, are related to :",
+        options: [
+          { key: "a", text: "Moon" },
+          { key: "b", text: "Venus" },
+          { key: "c", text: "Mars" },
+          { key: "d", text: "Jupiter" }
+        ],
+        answer: "b",
+        explanation: "NASA selected DAVINCI and VERITAS missions to study Venus's atmosphere and map its surface."
+      },
+      {
+        id: "ns-6",
+        category: "Nuclear Physics & Space",
+        qNo: "SPC-7",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Match List-I (Mission) with List-II (Launch Date): A. Chandrayaan-3, B. Aditya-L1, C. INSAT-3DS, D. RLV-LEX-01 — 1. 02 September, 2023; 2. 17 February, 2024; 3. 14 July, 2023; 4. 02 April, 2023.",
+        options: [
+          { key: "a", text: "A-3, B-1, C-4, D-2" },
+          { key: "b", text: "A-2, B-1, C-3, D-4" },
+          { key: "c", text: "A-1, B-3, C-4, D-2" },
+          { key: "d", text: "A-1, B-2, C-3, D-4" }
+        ],
+        answer: "b",
+        explanation: "Chandrayaan-3 launched on 14 July, 2023 (3), Aditya-L1 on 02 September, 2023 (1), INSAT-3DS on 17 February, 2024 (2), and RLV-LEX-01 on 02 April, 2023 (4)."
+      },
+      {
+        id: "ns-7",
+        category: "Nuclear Physics & Space",
+        qNo: "SPC-10",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "In March 2025, NASA astronauts Butch Wilmore and Sunita Williams returned to Earth on board SpaceX's spacecraft named :",
+        options: [
+          { key: "a", text: "Challenger" },
+          { key: "b", text: "Dragon" },
+          { key: "c", text: "Columbia" },
+          { key: "d", text: "Discovery" }
+        ],
+        answer: "b",
+        explanation: "On March 18, 2025, Butch Wilmore and Sunita Williams returned aboard SpaceX's Crew Dragon spacecraft."
+      },
+      {
+        id: "ns-8",
+        category: "Nuclear Physics & Space",
+        qNo: "SPC-40",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "With reference to \"PraVaHa\" software developed by ISRO, which of the following statements is/are correct?\n1. It is a path-breaking feat by Vikram Sarabhai Space Centre.\n2. Initial aerodynamic design of space vehicles requires evaluation of large number of configurations.",
+        options: [
+          { key: "a", text: "Only 2" },
+          { key: "b", text: "Neither 1 nor 2" },
+          { key: "c", text: "Only 1" },
+          { key: "d", text: "Both 1 and 2" }
+        ],
+        answer: "d",
+        explanation: "PraVaHa is a CFD software developed by VSSC (ISRO) to simulate airflow over launch vehicles and re-entry bodies across numerous configurations."
+      },
+      {
+        id: "ns-9",
+        category: "Nuclear Physics & Space",
+        qNo: "SPC-45",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "Which one of the following payloads was used in Chandrayaan-3 Mission to determine the elemental composition (Mg, Al, Si, K, Ca, Ti, Fe) of lunar soil and rocks around the lunar landing site?",
+        options: [
+          { key: "a", text: "ILSA" },
+          { key: "b", text: "LRA" },
+          { key: "c", text: "APXS" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "c",
+        explanation: "APXS (Alpha Particle X-ray Spectrometer) on the Pragyan rover analyzed the elemental composition of lunar soil and rocks."
+      },
+
+      // ==================== 8. DEFENCE & INVENTIONS ====================
+      {
+        id: "di-1",
+        category: "Defence & Inventions",
+        qNo: "DEF-1",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Iron dome missile defence system belongs to which of the following countries?\n1. France\n2. United States of America\n3. Israel",
+        options: [
+          { key: "a", text: "1 and 2" },
+          { key: "b", text: "Only 3" },
+          { key: "c", text: "2 and 3" },
+          { key: "d", text: "Only 1" }
+        ],
+        answer: "b",
+        explanation: "The Iron Dome air defence system belongs to Israel (developed by Rafael Advanced Defense Systems and Israel Aerospace Industries)."
+      },
+      {
+        id: "di-2",
+        category: "Defence & Inventions",
+        qNo: "DEF-2",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "With reference to RudraM-II Missile, which of the following statements is/are correct?\n1. It is an air-to-air missile.\n2. It was tested in Rajasthan in May 2024.",
+        options: [
+          { key: "a", text: "Only 2" },
+          { key: "b", text: "Neither 1 nor 2" },
+          { key: "c", text: "Only 1" },
+          { key: "d", text: "Both 1 and 2" }
+        ],
+        answer: "b",
+        explanation: "RudraM-II is an air-to-surface anti-radiation missile (not air-to-air) and was flight-tested off the Odisha coast (not Rajasthan) in May 2024."
+      },
+      {
+        id: "di-3",
+        category: "Defence & Inventions",
+        qNo: "DEF-5",
+        exam: "U.P.P.C.S. (Pre) 2001; U.P.U.D.A./L.D.A. (Pre) 2007",
+        question: "Match List I with List II: A. Trishul, B. Prithvi, C. Agni, D. NAG — 1. Anti tank missile, 2. Intermediate range ballistic system, 3. Short range surface to air missile, 4. Surface to surface missile.",
+        options: [
+          { key: "a", text: "A-1, B-2, C-3, D-4" },
+          { key: "b", text: "A-4, B-3, C-2, D-1" },
+          { key: "c", text: "A-3, B-4, C-2, D-1" },
+          { key: "d", text: "A-2, B-1, C-4, D-3" }
+        ],
+        answer: "c",
+        explanation: "Trishul is short-range surface-to-air (3), Prithvi is surface-to-surface (4), Agni is ballistic missile system (2), and Nag is anti-tank missile (1)."
+      },
+      {
+        id: "di-4",
+        category: "Defence & Inventions",
+        qNo: "DEF-37",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "Given below are two statements, one is labelled as Assertion (A) and the other as Reason (R).\nAssertion (A): In April 2024, India delivered the BrahMos Supersonic Cruise Missile to Philippines.\nReason (R): The Missile has a range of 490 kilometres.",
+        options: [
+          { key: "a", text: "Both (A) and (R) are true, but (R) is not the correct explanation of (A)." },
+          { key: "b", text: "(A) is false, but (R) is true." },
+          { key: "c", text: "Both (A) and (R) are true and (R) is the correct explanation of (A)." },
+          { key: "d", text: "(A) is true, but (R) is false." }
+        ],
+        answer: "d",
+        explanation: "Assertion (A) is true—India delivered BrahMos to the Philippines in April 2024—but Reason (R) is false as the exported system has a 290 km range."
+      },
+      {
+        id: "di-5",
+        category: "Defence & Inventions",
+        qNo: "DEF-43",
+        exam: "U.P.P.C.S. (Pre) 2025",
+        question: "Joint special forces exercise 'KHANJAR - XII' was held in March 2025 between India and which of the following Countries ?\n1. Russia\n2. Turkmenistan\n3. Kyrgyzstan\n4. Mongolia",
+        options: [
+          { key: "a", text: "2 and 3" },
+          { key: "b", text: "3 and 4" },
+          { key: "c", text: "Only 3" },
+          { key: "d", text: "Only 1" }
+        ],
+        answer: "c",
+        explanation: "Exercise Khanjar-XII (March 2025) was a joint special forces exercise between India and Kyrgyzstan."
+      },
+      {
+        id: "di-6",
+        category: "Defence & Inventions",
+        qNo: "INV-9",
+        exam: "U.P. R.O./A.R.O. (Mains) 2016",
+        question: "Arrange the following in chronological order as per their discovery:\nA. Transistor\nB. Diode\nC. SMD (Surface Mounted Device)\nD. Integrated Circuit (IC)",
+        options: [
+          { key: "a", text: "A, B, C, D" },
+          { key: "b", text: "B, A, C, D" },
+          { key: "c", text: "B, A, D, C" },
+          { key: "d", text: "A, C, B, D" }
+        ],
+        answer: "c",
+        explanation: "Chronological order: Diode (1904, B) → Transistor (1947, A) → Integrated Circuit / IC (1958, D) → Surface Mounted Device / SMD (1960s, C)."
+      },
+      {
+        id: "di-7",
+        category: "Defence & Inventions",
+        qNo: "INV-14",
+        exam: "U.P. Lower Sub. (Pre) 2009",
+        question: "The National Science Day is observed on February 28 every year to commemorate:",
+        options: [
+          { key: "a", text: "Raman-effect day" },
+          { key: "b", text: "The launch of the first artificial satellite Aryabhatta" },
+          { key: "c", text: "The successful launch of ASLV" },
+          { key: "d", text: "Charles Darwin birthday" }
+        ],
+        answer: "a",
+        explanation: "National Science Day is celebrated on February 28 to commemorate the discovery of the Raman Effect by Sir C. V. Raman."
+      },
+      {
+        id: "di-8",
+        category: "Defence & Inventions",
+        qNo: "INV-20",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "Padma Bhushan 2025 awardee for Science and Engineering, Vinod Dham is known for his role in the development of:",
+        options: [
+          { key: "a", text: "The Pentium Chip" },
+          { key: "b", text: "RISC Computing" },
+          { key: "c", text: "ZiLOG Processors" },
+          { key: "d", text: "SPARC Systems" }
+        ],
+        answer: "a",
+        explanation: "Vinod Dham is known as the \"Father of the Pentium Chip\" for his pivotal role in developing Intel's Pentium microprocessor."
+      },
+
+      // ==================== 9. COMPUTER & MISC ====================
+      {
+        id: "cm-1",
+        category: "Computer & Misc",
+        qNo: "CMP-4",
+        exam: "U.P. R.O./A.R.O. (Pre) 2017",
+        question: "Which one of the following statements is not true about Li-Fi?",
+        options: [
+          { key: "a", text: "The full form of Li-Fi is 'Light Fidelity'" },
+          { key: "b", text: "The successful test of Li-Fi in India was done by Ministry of Information and Broadcasting on 29th January, 2018" },
+          { key: "c", text: "Li-Fi can send 10 GB/sec. data up to 1 km circumference" },
+          { key: "d", text: "It is operated by optical fibre network" }
+        ],
+        answer: "b",
+        explanation: "In India, the Li-Fi pilot test on January 29, 2018 was conducted by the Ministry of Electronics and Information Technology (MeitY), not the Ministry of Information and Broadcasting."
+      },
+      {
+        id: "cm-2",
+        category: "Computer & Misc",
+        qNo: "CMP-34",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "A MAC (Media Access Control) address is ____ bits long.",
+        options: [
+          { key: "a", text: "128" },
+          { key: "b", text: "48" },
+          { key: "c", text: "64" },
+          { key: "d", text: "32" }
+        ],
+        answer: "b",
+        explanation: "A standard MAC address (EUI-48 / MAC-48) is 6 bytes = 48 bits long."
+      },
+      {
+        id: "cm-3",
+        category: "Computer & Misc",
+        qNo: "CMP-41",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "Which of the following is not an Operating System ?",
+        options: [
+          { key: "a", text: "Microsoft Office" },
+          { key: "b", text: "Linux" },
+          { key: "c", text: "Windows" },
+          { key: "d", text: "Unix" }
+        ],
+        answer: "a",
+        explanation: "Microsoft Office is an application software suite, whereas Linux, Windows, and Unix are operating systems."
+      },
+      {
+        id: "cm-4",
+        category: "Computer & Misc",
+        qNo: "CMP-43",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "Intel Core i9 is a type of",
+        options: [
+          { key: "a", text: "Processor" },
+          { key: "b", text: "Motherboard" },
+          { key: "c", text: "Hard disk" },
+          { key: "d", text: "None of the above" }
+        ],
+        answer: "a",
+        explanation: "Intel Core i9 is a high-performance CPU / processor lineup."
+      },
+      {
+        id: "cm-5",
+        category: "Computer & Misc",
+        qNo: "CMP-72",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "Which of the following statements are correct regarding ICT based e-Governance?\n1. e-Governance reduces the transparency of Government.\n2. e-Governance reduces the cost of Government.\n3. e-Governance increases citizens input into Government.\n4. e-Governance increases bureaucratic red tapism.",
+        options: [
+          { key: "a", text: "2 and 4" },
+          { key: "b", text: "2 and 3" },
+          { key: "c", text: "1, 2 and 3" },
+          { key: "d", text: "2, 3 and 4" }
+        ],
+        answer: "b",
+        explanation: "e-Governance reduces government delivery costs (2) and increases citizen participation/input (3), while promoting transparency and reducing red tapism."
+      },
+      {
+        id: "cm-6",
+        category: "Computer & Misc",
+        qNo: "MSC-17",
+        exam: "U.P.R.O./A.R.O. (Pre) (Re-Exam) 2023",
+        question: "India's first manned deep ocean mission is named:",
+        options: [
+          { key: "a", text: "Vikramaditya" },
+          { key: "b", text: "Samudrayaan" },
+          { key: "c", text: "Varunayaan" },
+          { key: "d", text: "DIVE India" }
+        ],
+        answer: "b",
+        explanation: "Samudrayaan is the manned submersible project under India's Deep Ocean Mission using 'Matsya 6000' to reach 6,000 metres depth."
+      },
+      {
+        id: "cm-7",
+        category: "Computer & Misc",
+        qNo: "MSC-19",
+        exam: "U.P.P.C.S. (Pre) 2024",
+        question: "Which one of the following is correctly matched?",
+        options: [
+          { key: "a", text: "Ecocline — Biodiversity" },
+          { key: "b", text: "Pycnocline — Sea water density" },
+          { key: "c", text: "Thermocline — Air temperature" },
+          { key: "d", text: "Halocline — Sea water temperature" }
+        ],
+        answer: "b",
+        explanation: "Pycnocline refers to a water layer where sea water density changes rapidly with depth (thermocline is temperature gradient; halocline is salinity gradient)."
+      },
+      {
+        id: "cm-8",
+        category: "Computer & Misc",
+        qNo: "MSC-35",
+        exam: "U.P. R.O./A.R.O. (Pre) 2023",
+        question: "With reference to the first-man made Ruby Laser, which of the following statement/s is/are correct?\n(1) Ruby Laser produced pulses of blue light.\n(2) Ruby Laser produced pulses of red light.",
+        options: [
+          { key: "a", text: "Neither (1) nor (2)" },
+          { key: "b", text: "Only (2)" },
+          { key: "c", text: "Both (1) and (2)" },
+          { key: "d", text: "Only (1)" }
+        ],
+        answer: "b",
+        explanation: "Theodore Maiman's first ruby laser (1960) produced pulses of deep red light (statement 2 is correct)."
+      }
+    ];
+
+    const CATEGORIES = [
+      "All Categories",
+      "Measurement & Devices",
+      "Mechanics & Gravity",
+      "Properties of Matter & Heat",
+      "Optics",
+      "Waves & Sound",
+      "Electricity & Conductivity",
+      "Nuclear Physics & Space",
+      "Defence & Inventions",
+      "Computer & Misc"
+    ];
+
+    const STORAGE_KEY = "uppsc_ro_aro_gs_quiz_state_v1";
+
+    function createDefaultState() {
+      return {
+        selectedCategory: "All Categories",
+        currentIndex: 0,
+        answers: {},          // { [questionId]: "a" | "b" | "c" | "d" }
+        markedForReview: {},  // { [questionId]: true }
+        elapsedSeconds: 0,
+        isSubmitted: false,
+        submittedAt: null,
+        reviewFilter: "all",  // "all" | "correct" | "incorrect" | "unanswered"
+        lastSavedAt: new Date().toISOString()
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...createDefaultState(),
+          ...parsed,
+          answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
+          markedForReview: parsed.markedForReview && typeof parsed.markedForReview === "object" ? parsed.markedForReview : {}
+        };
+      } catch (err) {
+        console.error("Failed to load quiz state:", err);
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let savePulseActive = false;
+    let pulseTimeout = null;
+
+    function persistState(showPulse = true) {
+      try {
+        state.lastSavedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (showPulse) {
+          savePulseActive = true;
+          clearTimeout(pulseTimeout);
+          updateSaveBadgeDom();
+          pulseTimeout = setTimeout(() => {
+            savePulseActive = false;
+            updateSaveBadgeDom();
+          }, 1200);
+        }
+      } catch (err) {
+        console.error("Failed to save quiz state:", err);
+        showToast("Unable to save progress to localStorage.", "error");
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      const colorClass =
+        type === "error"
+          ? "bg-rose-600 text-white"
+          : type === "success"
+          ? "bg-emerald-600 text-white"
+          : "bg-slate-900 text-white";
+      el.className = `px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 ${colorClass}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    function formatDuration(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function formatSavedTime(isoStr) {
+      if (!isoStr) return "Just now";
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return "Just now";
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function getFilteredQuestions() {
+      if (state.selectedCategory === "All Categories") {
+        return QUIZ_QUESTIONS;
+      }
+      return QUIZ_QUESTIONS.filter((q) => q.category === state.selectedCategory);
+    }
+
+    function getCategoryCount(cat) {
+      if (cat === "All Categories") return QUIZ_QUESTIONS.length;
+      return QUIZ_QUESTIONS.filter((q) => q.category === cat).length;
+    }
+
+    function clampCurrentIndex(list) {
+      if (!list.length) {
+        state.currentIndex = 0;
+        return;
+      }
+      if (state.currentIndex < 0) state.currentIndex = 0;
+      if (state.currentIndex >= list.length) state.currentIndex = list.length - 1;
+    }
+
+    function selectCategory(category) {
+      state.selectedCategory = category;
+      state.currentIndex = 0;
+      persistState(true);
+      render();
+    }
+
+    function jumpToQuestion(idx) {
+      const list = getFilteredQuestions();
+      if (idx >= 0 && idx < list.length) {
+        state.currentIndex = idx;
+        persistState(true);
+        render();
+      }
+    }
+
+    function selectOption(questionId, optionKey) {
+      if (state.isSubmitted) return;
+      if (state.answers[questionId] === optionKey) {
+        delete state.answers[questionId];
+      } else {
+        state.answers[questionId] = optionKey;
+      }
+      persistState(true);
+      render();
+    }
+
+    function clearCurrentAnswer(questionId) {
+      if (state.isSubmitted) return;
+      if (state.answers[questionId]) {
+        delete state.answers[questionId];
+        persistState(true);
+        render();
+      }
+    }
+
+    function toggleMarkForReview(questionId) {
+      if (state.markedForReview[questionId]) {
+        delete state.markedForReview[questionId];
+      } else {
+        state.markedForReview[questionId] = true;
+      }
+      persistState(true);
+      render();
+    }
+
+    function nextQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex += 1;
+        persistState(true);
+        render();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        persistState(true);
+        render();
+      }
+    }
+
+    function submitQuiz() {
+      state.isSubmitted = true;
+      state.submittedAt = new Date().toISOString();
+      state.reviewFilter = "all";
+      persistState(true);
+      showToast("Quiz submitted! Detailed result & review ready.", "success");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToQuizFromResult() {
+      state.isSubmitted = false;
+      persistState(true);
+      render();
+    }
+
+    function resetAttempt() {
+      state = createDefaultState();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error(err);
+      }
+      showToast("Started a fresh attempt. Auto-save active.", "info");
+      render();
+    }
+
+    function setReviewFilter(filter) {
+      state.reviewFilter = filter;
+      persistState(false);
+      render();
+    }
+
+    function computeEvaluation() {
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+
+      const perQuestion = QUIZ_QUESTIONS.map((q) => {
+        const userAns = state.answers[q.id] || null;
+        let status = "unanswered";
+        if (!userAns) {
+          unanswered += 1;
+          status = "unanswered";
+        } else if (userAns === q.answer) {
+          correct += 1;
+          status = "correct";
+        } else {
+          incorrect += 1;
+          status = "incorrect";
+        }
+        return {
+          ...q,
+          userAns,
+          status
+        };
+      });
+
+      const total = QUIZ_QUESTIONS.length;
+      const attempted = correct + incorrect;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 1000) / 10 : 0;
+      const scorePercent = total > 0 ? Math.round((correct / total) * 1000) / 10 : 0;
+
+      const categoryStats = CATEGORIES.filter((c) => c !== "All Categories").map((cat) => {
+        const items = perQuestion.filter((item) => item.category === cat);
+        const catTotal = items.length;
+        const catCorrect = items.filter((i) => i.status === "correct").length;
+        const catIncorrect = items.filter((i) => i.status === "incorrect").length;
+        const catUnanswered = items.filter((i) => i.status === "unanswered").length;
+        const catAttempted = catCorrect + catIncorrect;
+        const catAccuracy = catAttempted > 0 ? Math.round((catCorrect / catAttempted) * 1000) / 10 : 0;
+        const catScorePct = catTotal > 0 ? Math.round((catCorrect / catTotal) * 1000) / 10 : 0;
+        return {
+          category: cat,
+          total: catTotal,
+          correct: catCorrect,
+          incorrect: catIncorrect,
+          unanswered: catUnanswered,
+          accuracy: catAccuracy,
+          scorePct: catScorePct
+        };
+      });
+
+      return {
+        total,
+        correct,
+        incorrect,
+        unanswered,
+        attempted,
+        accuracy,
+        scorePercent,
+        perQuestion,
+        categoryStats
+      };
+    }
+
+    function updateTimerDom() {
+      const timerEl = document.getElementById("quiz-timer-display");
+      if (timerEl) {
+        timerEl.textContent = formatDuration(state.elapsedSeconds);
+      }
+    }
+
+    function updateSaveBadgeDom() {
+      const badgeEl = document.getElementById("autosave-badge-status");
+      const timeEl = document.getElementById("autosave-timestamp");
+      if (badgeEl) {
+        badgeEl.textContent = savePulseActive ? "Saving..." : "Auto-saved";
+        badgeEl.className = savePulseActive
+          ? "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200 transition-colors"
+          : "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors";
+      }
+      if (timeEl) {
+        timeEl.textContent = formatSavedTime(state.lastSavedAt);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderHeader() {
+      const answeredTotal = Object.keys(state.answers).length;
+      return `
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base shrink-0 shadow-sm">
+                GS
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">
+                    UPPSC &amp; RO/ARO General Science Quiz
+                  </h1>
+                  <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                    gs55.pdf • Exact PYQs
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 truncate">
+                  ${QUIZ_QUESTIONS.length} Authentic Questions • ${answeredTotal}/${QUIZ_QUESTIONS.length} Answered
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+              <!-- Auto-save status & timestamp -->
+              <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-full px-2.5 py-1">
+                <span id="autosave-badge-status" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                  Auto-saved
+                </span>
+                <span class="text-slate-300 text-xs">•</span>
+                <span id="autosave-timestamp" class="text-[11px] text-slate-500 font-medium">
+                  ${escapeHtml(formatSavedTime(state.lastSavedAt))}
+                </span>
+              </div>
+
+              <!-- Elapsed Timer -->
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-200">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span id="quiz-timer-display" class="tabular-nums">${formatDuration(state.elapsedSeconds)}</span>
+              </div>
+
+              <!-- Reset / New Attempt -->
+              <button
+                type="button"
+                onclick="resetAttempt()"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer"
+                title="Start a fresh attempt and clear saved progress"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Reset / New Attempt</span>
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderCategoryBar() {
+      return `
+        <section class="bg-white border-b border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Categories Filter &amp; Selector
+              </span>
+              <span class="text-xs text-slate-500">
+                Active: <strong class="text-slate-800">${escapeHtml(state.selectedCategory)}</strong>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              ${CATEGORIES.map((cat) => {
+                const active = state.selectedCategory === cat;
+                const count = getCategoryCount(cat);
+                return `
+                  <button
+                    type="button"
+                    onclick="selectCategory('${escapeHtml(cat)}')"
+                    class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer border ${
+                      active
+                        ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300"
+                    }"
+                  >
+                    <span>${escapeHtml(cat)}</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-semibold ${
+                      active ? "bg-indigo-500 text-white" : "bg-white text-slate-600 border border-slate-200"
+                    }">
+                      ${count}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderQuestionPalette(filteredQuestions, currentQuestion) {
+      const totalInView = filteredQuestions.length;
+      const answeredInView = filteredQuestions.filter((q) => Boolean(state.answers[q.id])).length;
+      const markedInView = filteredQuestions.filter((q) => Boolean(state.markedForReview[q.id])).length;
+
+      return `
+        <aside class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 h-fit lg:sticky lg:top-24">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Question Palette</h2>
+              <p class="text-xs text-slate-500">
+                ${answeredInView}/${totalInView} answered • ${markedInView} marked
+              </p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+              ${totalInView} Qs
+            </span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 py-3 text-[11px] font-medium text-slate-600 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-indigo-600 inline-block shrink-0"></span>
+              <span>Current</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shrink-0"></span>
+              <span>Answered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block shrink-0"></span>
+              <span>Marked Review</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block shrink-0"></span>
+              <span>Unanswered</span>
+            </div>
+          </div>
+
+          <!-- Interactive Grid -->
+          <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 pt-3.5 max-h-[360px] overflow-y-auto pr-0.5">
+            ${filteredQuestions.map((q, idx) => {
+              const isCurrent = currentQuestion && q.id === currentQuestion.id;
+              const isAnswered = Boolean(state.answers[q.id]);
+              const isMarked = Boolean(state.markedForReview[q.id]);
+
+              let btnClass = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+              if (isCurrent) {
+                btnClass = "bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300 font-bold";
+              } else if (isMarked) {
+                btnClass = "bg-amber-400 text-slate-950 border-amber-500 hover:bg-amber-500 font-semibold";
+              } else if (isAnswered) {
+                btnClass = "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600 font-semibold";
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="jumpToQuestion(${idx})"
+                  class="relative h-10 rounded-xl border text-xs flex items-center justify-center transition cursor-pointer select-none ${btnClass}"
+                  title="Question ${idx + 1} (${escapeHtml(q.qNo)})"
+                >
+                  <span>${idx + 1}</span>
+                  ${
+                    isMarked && !isCurrent
+                      ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-purple-600 ring-2 ring-white"></span>`
+                      : ""
+                  }
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- Submit Action -->
+          <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2">
+            <button
+              type="button"
+              onclick="submitQuiz()"
+              class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M9 12l2 2 4-4"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+              <span>Submit Quiz &amp; View Result</span>
+            </button>
+            <p class="text-[11px] text-slate-400 text-center">
+              Shortcuts: ← / → to navigate • M to mark review
+            </p>
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderQuizView() {
+      const filteredQuestions = getFilteredQuestions();
+      clampCurrentIndex(filteredQuestions);
+      const q = filteredQuestions[state.currentIndex];
+      const selectedAns = q ? state.answers[q.id] : null;
+      const isMarked = q ? Boolean(state.markedForReview[q.id]) : false;
+
+      return `
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Question Card (8 cols) -->
+            <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+              ${
+                !q
+                  ? `<div class="py-12 text-center text-slate-500">No questions available in this category.</div>`
+                  : `
+                    <!-- Top Question Metadata -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">
+                          Question ${state.currentIndex + 1} of ${filteredQuestions.length}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
+                          ${escapeHtml(q.category)}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                          ${escapeHtml(q.exam)}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onclick="toggleMarkForReview('${q.id}')"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                          isMarked
+                            ? "bg-amber-400 text-slate-950 border-amber-500"
+                            : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                        }"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="${isMarked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-3.5L5 21V5z"></path>
+                        </svg>
+                        <span>${isMarked ? "Marked for Review" : "Mark for Review"}</span>
+                      </button>
+                    </div>
+
+                    <!-- Question Stem -->
+                    <div class="py-5">
+                      <div class="text-xs font-semibold text-slate-400 mb-1.5">Ref: ${escapeHtml(q.qNo)}</div>
+                      <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${escapeHtml(q.question)}</h2>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="space-y-3">
+                      ${q.options.map((opt) => {
+                        const isSelected = selectedAns === opt.key;
+                        return `
+                          <button
+                            type="button"
+                            onclick="selectOption('${q.id}', '${opt.key}')"
+                            class="w-full text-left p-4 rounded-xl border transition cursor-pointer flex items-start gap-3.5 ${
+                              isSelected
+                                ? "bg-indigo-50/90 border-indigo-600 ring-1 ring-indigo-600 text-slate-900"
+                                : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800"
+                            }"
+                          >
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+                              isSelected
+                                ? "bg-indigo-600 text-white"
+                                : "bg-slate-100 text-slate-700 border border-slate-200"
+                            }">
+                              ${opt.key.toUpperCase()}
+                            </span>
+                            <span class="text-sm sm:text-base leading-snug pt-0.5">${escapeHtml(opt.text)}</span>
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+
+                    <!-- Bottom Navigation Controls -->
+                    <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                      <div class="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onclick="prevQuestion()"
+                          ${state.currentIndex === 0 ? "disabled" : ""}
+                          class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition ${
+                            state.currentIndex === 0
+                              ? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
+                              : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 cursor-pointer"
+                          }"
+                        >
+                          ← Previous
+                        </button>
+
+                        <button
+                          type="button"
+                          onclick="nextQuestion()"
+                          ${state.currentIndex >= filteredQuestions.length - 1 ? "disabled" : ""}
+                          class="px-4 py-2.5 rounded-xl text-sm font-semibold border transition ${
+                            state.currentIndex >= filteredQuestions.length - 1
+                              ? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
+                              : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 cursor-pointer"
+                          }"
+                        >
+                          Next →
+                        </button>
+                      </div>
+
+                      <div class="flex items-center gap-2.5">
+                        ${
+                          selectedAns
+                            ? `
+                              <button
+                                type="button"
+                                onclick="clearCurrentAnswer('${q.id}')"
+                                class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+                              >
+                                Clear Choice
+                              </button>
+                            `
+                            : ""
+                        }
+                        <button
+                          type="button"
+                          onclick="submitQuiz()"
+                          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+                        >
+                          Finish &amp; Submit
+                        </button>
+                      </div>
+                    </div>
+                  `
+              }
+            </div>
+
+            <!-- Question Palette (4 cols) -->
+            <div class="lg:col-span-4">
+              ${renderQuestionPalette(filteredQuestions, q)}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderResultView() {
+      const evalData = computeEvaluation();
+      const filteredReview = evalData.perQuestion.filter((item) => {
+        if (state.reviewFilter === "all") return true;
+        return item.status === state.reviewFilter;
+      });
+
+      const filterTabs = [
+        { id: "all", label: "All", count: evalData.total },
+        { id: "correct", label: "Correct", count: evalData.correct },
+        { id: "incorrect", label: "Incorrect", count: evalData.incorrect },
+        { id: "unanswered", label: "Unanswered", count: evalData.unanswered }
+      ];
+
+      return `
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+          <!-- Top Summary Banner -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+              <div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 mb-2">
+                  Detailed Performance Report
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Quiz Result &amp; Question-by-Question Review
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                  Submitted at ${escapeHtml(formatSavedTime(state.submittedAt))} • Time Spent: <strong>${formatDuration(state.elapsedSeconds)}</strong>
+                </p>
+              </div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button
+                  type="button"
+                  onclick="backToQuizFromResult()"
+                  class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+                >
+                  Back to Questions
+                </button>
+                <button
+                  type="button"
+                  onclick="resetAttempt()"
+                  class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition cursor-pointer"
+                >
+                  Start New Attempt
+                </button>
+              </div>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 pt-5">
+              <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                <div class="text-xs font-semibold text-indigo-700">Total Score</div>
+                <div class="text-2xl font-extrabold text-slate-900 mt-1">
+                  ${evalData.correct}<span class="text-sm font-semibold text-slate-500">/${evalData.total}</span>
+                </div>
+                <div class="text-[11px] text-indigo-600 font-medium mt-0.5">${evalData.scorePercent}% of max</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-100">
+                <div class="text-xs font-semibold text-purple-700">Accuracy</div>
+                <div class="text-2xl font-extrabold text-slate-900 mt-1">${evalData.accuracy}%</div>
+                <div class="text-[11px] text-purple-600 font-medium mt-0.5">${evalData.attempted} attempted</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                <div class="text-xs font-semibold text-emerald-700">Correct</div>
+                <div class="text-2xl font-extrabold text-emerald-700 mt-1">${evalData.correct}</div>
+                <div class="text-[11px] text-emerald-600 font-medium mt-0.5">+1 mark each</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-100">
+                <div class="text-xs font-semibold text-rose-700">Incorrect</div>
+                <div class="text-2xl font-extrabold text-rose-700 mt-1">${evalData.incorrect}</div>
+                <div class="text-[11px] text-rose-600 font-medium mt-0.5">Review explanation</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+                <div class="text-xs font-semibold text-slate-600">Unanswered</div>
+                <div class="text-2xl font-extrabold text-slate-800 mt-1">${evalData.unanswered}</div>
+                <div class="text-[11px] text-slate-500 font-medium mt-0.5">Skipped / left</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-100">
+                <div class="text-xs font-semibold text-amber-800">Time Taken</div>
+                <div class="text-xl font-extrabold text-slate-900 mt-1 tabular-nums">${formatDuration(state.elapsedSeconds)}</div>
+                <div class="text-[11px] text-amber-700 font-medium mt-0.5">Auto-saved</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category-wise Accuracy Breakdown -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-4">
+              Category-wise Accuracy Breakdown
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${evalData.categoryStats.map((c) => {
+                return `
+                  <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-bold text-slate-900">${escapeHtml(c.category)}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">
+                          ${c.accuracy}% Acc
+                        </span>
+                      </div>
+                      <div class="mt-2 flex items-center gap-3 text-xs text-slate-600">
+                        <span>Score: <strong>${c.correct}/${c.total}</strong></span>
+                        <span class="text-emerald-700">✓ ${c.correct}</span>
+                        <span class="text-rose-700">✕ ${c.incorrect}</span>
+                        <span class="text-slate-500">• ${c.unanswered} skip</span>
+                      </div>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                      <div
+                        class="h-full bg-indigo-600 rounded-full transition-all"
+                        style="width: ${c.scorePct}%"
+                      ></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Filterable Question-by-Question Review -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Question-by-Question Review (${filteredReview.length})
+              </h3>
+              <div class="flex items-center gap-2 flex-wrap">
+                ${filterTabs.map((tab) => {
+                  const active = state.reviewFilter === tab.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setReviewFilter('${tab.id}')"
+                      class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer ${
+                        active
+                          ? "bg-indigo-600 text-white border-indigo-600"
+                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                      }"
+                    >
+                      ${tab.label} (${tab.count})
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-4">
+              ${
+                filteredReview.length === 0
+                  ? `<div class="py-10 text-center text-slate-500 text-sm">No questions match the selected filter.</div>`
+                  : filteredReview.map((item, idx) => {
+                      const correctOpt = item.options.find((o) => o.key === item.answer);
+                      const userOpt = item.userAns ? item.options.find((o) => o.key === item.userAns) : null;
+
+                      let badgeHtml = "";
+                      let cardBorder = "border-slate-200";
+                      if (item.status === "correct") {
+                        cardBorder = "border-emerald-200 bg-emerald-50/20";
+                        badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">Correct</span>`;
+                      } else if (item.status === "incorrect") {
+                        cardBorder = "border-rose-200 bg-rose-50/20";
+                        badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">Incorrect</span>`;
+                      } else {
+                        cardBorder = "border-slate-200 bg-slate-50/50";
+                        badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">Unanswered</span>`;
+                      }
+
+                      return `
+                        <article class="p-4 sm:p-5 rounded-2xl border ${cardBorder} space-y-3">
+                          <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-white">
+                                Q${idx + 1} • ${escapeHtml(item.qNo)}
+                              </span>
+                              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                                ${escapeHtml(item.category)}
+                              </span>
+                              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
+                                ${escapeHtml(item.exam)}
+                              </span>
+                            </div>
+                            ${badgeHtml}
+                          </div>
+
+                          <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed whitespace-pre-line">
+                            ${escapeHtml(item.question)}
+                          </p>
+
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl bg-white border border-slate-200">
+                              <span class="text-slate-500 font-medium block text-xs mb-0.5">Your Answer</span>
+                              <span class="font-bold ${
+                                item.status === "correct"
+                                  ? "text-emerald-700"
+                                  : item.status === "incorrect"
+                                  ? "text-rose-700"
+                                  : "text-slate-500"
+                              }">
+                                ${
+                                  userOpt
+                                    ? `(${userOpt.key.toUpperCase()}) ${escapeHtml(userOpt.text)}`
+                                    : "Not Answered"
+                                }
+                              </span>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                              <span class="text-emerald-800 font-medium block text-xs mb-0.5">Exact PDF Answer</span>
+                              <span class="font-bold text-emerald-900">
+                                ${
+                                  correctOpt
+                                    ? `(${correctOpt.key.toUpperCase()}) ${escapeHtml(correctOpt.text)}`
+                                    : escapeHtml(item.answer.toUpperCase())
+                                }
+                              </span>
+                            </div>
+                          </div>
+
+                          <div class="p-3.5 rounded-xl bg-slate-100/90 border border-slate-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <span class="font-bold text-slate-900">PDF Explanation: </span>
+                            ${escapeHtml(item.explanation)}
+                          </div>
+                        </article>
+                      `;
+                    }).join("")
+              }
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById("app");
+      if (!root) return;
+      root.innerHTML = `
+        ${renderHeader()}
+        ${renderCategoryBar()}
+        ${state.isSubmitted ? renderResultView() : renderQuizView()}
+        <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+          UPPSC &amp; RO/ARO General Science Practice Quiz • Source: gs55.pdf (Pages 638–710) • Progress auto-saved locally
+        </footer>
+      `;
+    }
+
+    // Keyboard shortcuts: ArrowLeft / ArrowRight for navigation, 'm' / 'M' for Mark for Review
+    document.addEventListener("keydown", (e) => {
+      if (state.isSubmitted) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevQuestion();
+      } else if (e.key === "m" || e.key === "M") {
+        const list = getFilteredQuestions();
+        const current = list[state.currentIndex];
+        if (current) {
+          e.preventDefault();
+          toggleMarkForReview(current.id);
+        }
+      }
+    });
+
+    // Elapsed timer tick every second while quiz is active
+    setInterval(() => {
+      if (!state.isSubmitted) {
+        state.elapsedSeconds += 1;
+        updateTimerDom();
+        if (state.elapsedSeconds % 5 === 0) {
+          persistState(false);
+        }
+      }
+    }, 1000);
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
